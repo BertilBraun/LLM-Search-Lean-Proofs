@@ -14,7 +14,7 @@ table and every decision are in `results/followup_progress.md`; reviews AM to BU
   158 (+5.7 to +6.6 points), all three tied with each other.
 - **GRPO did not beat expert iteration, and adding it to expert iteration added nothing.** D (C's rounds plus F's GRPO
   step) against C at phase 16: −0.7 points [−2.5, +1.3].
-- **The old run's v35 still leads in-pool by 9-10 points**, but it trained on about 2.4 times the tokens. On
+- **The old run's v35 still leads in-pool by 9-10 points**, but it trained on about 1.8 times the tokens (344M on its kept line). On
   miniF2F-valid the three arms are level with it (170).
 
 ## Results at 16 phases
@@ -28,7 +28,7 @@ Probe v2: 2,000 held-out pool statements, 16 expansions, each policy with its ow
 | D | C's rounds plus F's GRPO step, every phase | 1,036 | +16.1 [+14.3, +17.9] | 13.9% |
 | V | GRPO, verified-progress credit | 891 | +8.8 [+7.1, +10.4] | 5.7% |
 | A | GRPO, per-tactic credit with claim switches and cap | 822 | +5.4 [+3.7, +7.1] | 9.7% |
-| v35 | old run, final policy and value model, ~458M tokens | 1,236 | +26.1 [+24.2, +28.1] | 17.1% |
+| v35 | old run, final policy and value model, ~344M tokens on its kept line | 1,236 | +26.1 [+24.2, +28.1] | 17.1% |
 
 Paired: F against C +0.5 [−1.4, +2.4]; D against C −0.7 [−2.5, +1.3]; D against F −1.1 [−3.0, +0.9]. At phase 8 F
 (1,007) and D (978) were ahead of C (937), by +3.5 and +2.1 points; both leads were gone by phase 16.
@@ -98,8 +98,9 @@ https://claude.ai/artifact/F2x8fF8gp5Co2U7vhFCcPm (private to the owner).
 - Configs: `experiments/configs/grpo/followup/` (arms, screens, step 1, miniF2F).
 - Cost: the second node from 2026-11-15 08:30 to 2026-11-24 about 19:30 UTC, about 227 h at $0.83/h (about $190);
   the first node about $11, partly refunded. $28.75 of Vast credit is left.
-- Training tokens of v35: about 458M, estimated from the old run's expansions (`results/followup_step0/`); an
-  earlier estimate in the progress notes says 495M. Either way 2.4-2.6 times an arm's 192M.
+- Training tokens of v35: about 344M generated tokens on its kept line, 458M including the rejected branch (v5-v10,
+  114M), estimated from the old run's expansions (`results/followup_step0/phases.csv`); the progress notes' 495M adds
+  36.6M evaluation tokens. Against an arm's 192M: 1.8 times on the kept line.
 
 ## Open
 
