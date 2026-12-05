@@ -12,8 +12,8 @@ table and every decision are in `results/followup_progress.md`; reviews AM to BU
   891.
 - **The ranking holds on miniF2F-valid**, at about a third of the size: C16 172, F16 174, D16 172 of 244 against v0's
   158 (+5.7 to +6.6 points), all three tied with each other.
-- **GRPO did not beat expert iteration, and adding it to expert iteration added nothing.** D (C's rounds plus F's GRPO
-  step) against C at phase 16: −0.7 points [−2.5, +1.3].
+- **GRPO did not beat expert iteration, and adding it to expert iteration showed no measurable gain.** D (C's rounds
+  plus F's GRPO step) against C at phase 16: −0.7 points [−2.5, +1.3]; one run per arm leaves the effect unresolved.
 - **The old run's v35 still leads in-pool by 9-10 points**, but it trained on about 1.8 times the tokens (344M on its kept line). On
   miniF2F-valid the three arms are level with it (170).
 
